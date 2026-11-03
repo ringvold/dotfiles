@@ -56,6 +56,22 @@ keymap("v", ">", ">gv", opts)
 
 keymap("x", "p", [["_dP]])
 
+-- Don't clobber the clipboard (clipboard=unnamedplus) when changing/deleting.
+-- These send the removed text to the black hole register "_ instead.
+-- Visual mode: c, d, x, s, <BS>, <Del>
+for _, key in ipairs { "c", "d", "x", "s" } do
+  keymap("x", key, '"_' .. key, opts)
+end
+keymap("x", "<BS>", '"_d', opts)
+keymap("x", "<Del>", '"_d', opts)
+-- Normal mode: c/C/s/S/x/X. `d`, `dd` and `D` still cut to the clipboard.
+for _, key in ipairs { "c", "C", "s", "S", "x", "X" } do
+  keymap("n", key, '"_' .. key, opts)
+end
+-- Explicit "cut" when you actually want the text in the clipboard.
+keymap({ "n", "x" }, "<leader>d", "d", { noremap = true, silent = true, desc = "Cut (to clipboard)" })
+keymap({ "n", "x" }, "<leader>c", "c", { noremap = true, silent = true, desc = "Change (cut to clipboard)" })
+
 vim.cmd [[:amenu 10.100 mousemenu.Goto\ Definition <cmd>lua vim.lsp.buf.definition()<CR>]]
 vim.cmd [[:amenu 10.110 mousemenu.References <cmd>lua vim.lsp.buf.references()<CR>]]
 -- vim.cmd [[:amenu 10.120 mousemenu.-sep- *]]
