@@ -25,3 +25,4 @@
     ~/.editorconfig: editorconfig
     ~/.mackup.cfg: mackup.cfg
     ~/.config/nvim: nvim
+    ~/.config/ghostty: ghostty

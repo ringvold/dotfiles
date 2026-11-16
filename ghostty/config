@@ -1,0 +1,14 @@
+font-family = FiraCode Nerd Font Mono
+font-size = 16
+# Fix for at det skal se bedre ut på ekstern skjerm
+font-thicken = true
+font-thicken-strength = 100
+theme = dark:iTerm2 Solarized Dark, light:iTerm2 Solarized Light
+#minimum-contrast = 3
+#theme = dark:Ayu Mirage, light:ayu_light
+keybind = super+left=previous_tab
+keybind = super+right=next_tab
+keybind = super+v=paste_from_clipboard
+#shell-integration = zsh
+shell-integration-features = ssh-env,ssh-terminfo
+
