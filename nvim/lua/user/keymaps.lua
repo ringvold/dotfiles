@@ -72,6 +72,16 @@ end
 keymap({ "n", "x" }, "<leader>d", "d", { noremap = true, silent = true, desc = "Cut (to clipboard)" })
 keymap({ "n", "x" }, "<leader>c", "c", { noremap = true, silent = true, desc = "Change (cut to clipboard)" })
 
+-- Cmd+C / Cmd+X. Ghostty forwards super+c/x to the terminal when it has no
+-- selection of its own, and Neovim falls back to plain `c`/`x` for an unmapped
+-- <D-…> key. Without these, Cmd+C in visual mode would *change* the selection.
+keymap("x", "<D-c>", '"+y', { noremap = true, silent = true, desc = "Copy to clipboard" })
+keymap("x", "<D-x>", '"+d', { noremap = true, silent = true, desc = "Cut to clipboard" })
+-- Outside visual mode: do nothing, instead of starting the `c` operator or
+-- inserting a literal "<D-c>".
+keymap({ "n", "i" }, "<D-c>", "<Nop>", opts)
+keymap({ "n", "i" }, "<D-x>", "<Nop>", opts)
+
 vim.cmd [[:amenu 10.100 mousemenu.Goto\ Definition <cmd>lua vim.lsp.buf.definition()<CR>]]
 vim.cmd [[:amenu 10.110 mousemenu.References <cmd>lua vim.lsp.buf.references()<CR>]]
 -- vim.cmd [[:amenu 10.120 mousemenu.-sep- *]]
