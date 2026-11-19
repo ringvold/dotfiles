@@ -43,4 +43,11 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  # NVIDIA RTX 5090: NVIDIAs driver med åpne kjernemoduler, for CUDA.
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
+  hardware.nvidia.open = true;
+
+  # GPU i containere (Docker og distrobox), via CDI.
+  hardware.nvidia-container-toolkit.enable = true;
 }
