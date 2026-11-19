@@ -61,6 +61,8 @@
     claude-code
     discord
     distrobox
+    efibootmgr
+    ethtool
     firefox
     git
     google-chrome
@@ -102,6 +104,41 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  # --- Fjerntilgang: maskinen skal kunne vekkes og nås uten noen ved tastaturet ---
+
+  # Aldri dvale. Plasma regner ikke SSH-økter som aktivitet, og la maskinen i
+  # dvale midt i jobber. Slås den av, vekkes den med Wake-on-LAN.
+  systemd.targets.sleep.enable = false;
+  systemd.targets.suspend.enable = false;
+  systemd.targets.hibernate.enable = false;
+  systemd.targets.hybrid-sleep.enable = false;
+
+  # Wake-on-LAN med magic packet på alle kablede kort (64 = magic).
+  networking.networkmanager.settings.connection."ethernet.wake-on-lan" = 64;
+
+  # SSH i initrd (port 2222), så diskpassordet kan skrives inn utenfra etter en
+  # kaldstart. Vertsnøkkelen ligger utenfor nix store og må finnes før bytte:
+  #   sudo ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
+  boot.initrd.availableKernelModules = [ "atlantic" "igc" ];
+  boot.initrd.network.enable = true;
+  boot.initrd.network.flushBeforeStage2 = true;
+  boot.initrd.network.ssh = {
+    enable = true;
+    port = 2222;
+    hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+    authorizedKeys = config.users.users.harald.openssh.authorizedKeys.keys;
+  };
+  boot.initrd.systemd.network.enable = true;
+  boot.initrd.systemd.network.networks."10-lan" = {
+    matchConfig.Type = "ether";
+    networkConfig.DHCP = "yes";
+  };
+  # Innlogging i initrd går rett til passordspørsmålet for disken.
+  boot.initrd.systemd.users.root.shell = "/bin/systemd-tty-ask-password-agent";
+
+  # Tilgang utenfra hjemmenettet.
+  services.tailscale.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
