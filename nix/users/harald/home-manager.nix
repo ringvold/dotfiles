@@ -20,6 +20,7 @@
 
     # Dev stuff
     asdf-vm
+    delta # pager for git diff, brukt av gitconfig
     jq
 #    gren
     direnv
