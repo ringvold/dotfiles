@@ -2,6 +2,8 @@
 
 {
 
+  imports = [ ../users/simon/nixos.nix ];
+
   nix = {
     extraOptions = ''
       experimental-features = nix-command flakes
