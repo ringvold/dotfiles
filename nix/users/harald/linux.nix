@@ -1,6 +1,9 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, currentSystemName ? null, ... }:
 
 {
+  programs.rex.enable = currentSystemName == "exit-kde";
+  services.rex.enable = currentSystemName == "exit-kde";
+
   dconf.settings = {
     "org/gnome/mutter" = {
       overlay-key = "Super_R";

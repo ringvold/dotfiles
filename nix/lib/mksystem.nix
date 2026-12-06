@@ -20,6 +20,8 @@ nixpkgs.lib.nixosSystem rec {
       home-manager.useUserPackages = true;
       home-manager.users.${user} = import ../users/${user}/home-manager-linux.nix;
       home-manager.backupFileExtension = "hm-backup";
+      home-manager.sharedModules = [ inputs.rex.homeManagerModules.default ];
+      home-manager.extraSpecialArgs = { currentSystemName = name; };
     }
 
     # We expose some extra arguments so that our modules can parameterize

@@ -15,6 +15,8 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     ghostty = { url = "github:ghostty-org/ghostty"; };
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = { self, darwin, nixpkgs, home-manager, ... }@inputs:
