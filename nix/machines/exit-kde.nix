@@ -12,6 +12,7 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
@@ -106,6 +107,11 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  # Rex kjører som en user systemd-tjeneste. Uten lingering starter ikke
+  # user-enheter før harald logger inn interaktivt, så rex ville ikke være
+  # oppe etter kaldstart der ingen logger på KDE.
+  users.users.harald.linger = true;
 
   # --- Fjerntilgang: maskinen skal kunne vekkes og nås uten noen ved tastaturet ---
 
