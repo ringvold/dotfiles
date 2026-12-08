@@ -3,6 +3,13 @@
 {
   programs.rex.enable = currentSystemName == "exit-kde";
   services.rex.enable = currentSystemName == "exit-kde";
+  # Rex kjører egen tailscale-node så klienter kobler direkte til rex
+  # (uten SSH-hopp). Navnet rexit skiller den fra maskinens egen
+  # tailscale-node, som heter exit.
+  services.rex.tailscale = {
+    enable = currentSystemName == "exit-kde";
+    hostname = "rexit";
+  };
 
   dconf.settings = {
     "org/gnome/mutter" = {
