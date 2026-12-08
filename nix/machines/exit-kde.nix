@@ -13,6 +13,9 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  # Windows ligger på egen disk (nvme0n1) med egen ESP. systemd-boot
+  # chainloader til Bootmgfw.efi via EDK2-shellet på handlen HD0b.
+  boot.loader.systemd-boot.windows."11".efiDeviceHandle = "HD0b";
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
