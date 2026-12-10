@@ -106,6 +106,10 @@
 
   programs.zsh.enable = true;
 
+  # Lar prebuildede, dynamisk linkede Linux-binærer kjøre (f.eks. pnpm 12's
+  # Rust-binær). Setter opp /lib/ld-linux-x86-64.so.2 mot en glibc i nix-store.
+  programs.nix-ld.enable = true;
+
   virtualisation.docker.enable = true;
 
   # Enable the OpenSSH daemon.
